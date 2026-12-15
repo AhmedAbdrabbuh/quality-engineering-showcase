@@ -1,0 +1,62 @@
+# MiniErp on a local Kubernetes cluster (kind). Deployed by tools/k8s-deploy.sh.
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: postgres }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: postgres } }
+  template:
+    metadata: { labels: { app: postgres } }
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:17-alpine
+          env:
+            - { name: POSTGRES_DB, value: erp }
+            - { name: POSTGRES_USER, value: erp }
+            - { name: POSTGRES_PASSWORD, value: erp }
+          ports: [{ containerPort: 5432 }]
+          readinessProbe:
+            exec: { command: ["pg_isready", "-U", "erp"] }
+            periodSeconds: 3
+---
+apiVersion: v1
+kind: Service
+metadata: { name: postgres }
+spec:
+  selector: { app: postgres }
+  ports: [{ port: 5432 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: minierp }
+spec:
+  replicas: 2
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: { maxUnavailable: 0, maxSurge: 1 }   # zero-downtime rollout
+  selector: { matchLabels: { app: minierp } }
+  template:
+    metadata: { labels: { app: minierp } }
+    spec:
+      containers:
+        - name: api
+          image: minierp:IMAGE_TAG
+          imagePullPolicy: Never
+          env:
+            - { name: ConnectionStrings__Erp, value: "Host=postgres;Port=5432;Database=erp;Username=erp;Password=erp" }
+          ports: [{ containerPort: 8080 }]
+          readinessProbe:                 # traffic only when the app can really serve: DB + schema
+            httpGet: { path: /health/ready, port: 8080 }
+            periodSeconds: 3
+          livenessProbe:
+            httpGet: { path: /health, port: 8080 }
+            initialDelaySeconds: 15
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata: { name: minierp }
+spec:
+  selector: { app: minierp }
+  ports: [{ port: 80, targetPort: 8080 }]

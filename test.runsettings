@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Run with: dotnet test, passing this file as the settings argument -->
+<RunSettings>
+  <NUnit>
+    <!-- Parallel workers: shorter runs, lower CI cost -->
+    <NumberOfTestWorkers>4</NumberOfTestWorkers>
+  </NUnit>
+  <Playwright>
+    <BrowserName>chromium</BrowserName>
+    <LaunchOptions>
+      <Headless>true</Headless>
+    </LaunchOptions>
+  </Playwright>
+</RunSettings>

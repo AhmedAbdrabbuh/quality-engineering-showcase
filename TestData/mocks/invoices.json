@@ -1,0 +1,6 @@
+[
+  { "id": 1, "customer": "Brisbane City Council", "subtotal": 44.99, "gst": 4.50, "total": 49.49,
+    "lines": [ { "description": "Licence", "quantity": 2, "unitPrice": 19.99, "amount": 39.98 } ] },
+  { "id": 2, "customer": "Griffith University", "subtotal": 120.00, "gst": 12.00, "total": 132.00,
+    "lines": [ { "description": "Support", "quantity": 4, "unitPrice": 30.00, "amount": 120.00 } ] }
+]

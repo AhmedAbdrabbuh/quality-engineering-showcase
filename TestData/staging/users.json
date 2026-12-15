@@ -1,0 +1,5 @@
+[
+  { "User": "standard_user", "ShouldLogin": true },
+  { "User": "performance_glitch_user", "ShouldLogin": true },
+  { "User": "locked_out_user", "ShouldLogin": false }
+]

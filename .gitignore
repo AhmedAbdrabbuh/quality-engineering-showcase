@@ -1,0 +1,28 @@
+# Build output
+bin/
+obj/
+*.user
+.vs/
+.idea/
+
+# Test and tool output
+TestResults/
+StrykerOutput/
+flaky-results/
+reports/
+coveragereport/
+*.trx
+playwright-traces/
+VisualBaselines/actual/
+VisualBaselines/diff/
+
+# Java
+java/target/
+
+# Local secrets and environment
+.env
+*.env.local
+appsettings.local.json
+
+# OS
+.DS_Store

@@ -1,0 +1,13 @@
+{
+  "name": "Invoice list item (GET /api/invoices)",
+  "consumer": "MiniErp web UI (app.js)",
+  "provider": "MiniErp API",
+  "fields": {
+    "id": "number",
+    "customer": "string",
+    "subtotal": "number",
+    "gst": "number",
+    "total": "number",
+    "lines": "array"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "stryker-config": {
+    "project": "MiniErp.csproj",
+    "test-projects": [
+      "UnitTests.csproj"
+    ],
+    "mutate": [
+      "**/InvoiceCalculator.cs"
+    ],
+    "reporters": [
+      "html",
+      "json",
+      "progress",
+      "cleartext"
+    ],
+    "thresholds": {
+      "high": 90,
+      "low": 75,
+      "break": 70
+    },
+    "coverage-analysis": "perTest"
+  }
+}
