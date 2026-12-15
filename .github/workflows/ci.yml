@@ -11,8 +11,8 @@ jobs:
     name: Vulnerable package check
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
         with: { dotnet-version: '11.0.x' }
       - run: dotnet restore
       - name: Fail if any package (direct or transitive) has a known vulnerability
@@ -30,8 +30,8 @@ jobs:
     env:
       TEST_ENV: ${{ matrix.env }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
         with: { dotnet-version: '11.0.x' }
       - run: dotnet build
       - run: pwsh bin/Debug/net11.0/playwright.ps1 install --with-deps chromium
@@ -40,7 +40,7 @@ jobs:
       - name: Quality report
         if: always()
         run: python3 tools/report.py TestResults/${{ matrix.env }}.trx
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         if: always()
         with:
           name: results-${{ matrix.env }}
@@ -54,13 +54,13 @@ jobs:
     name: MiniErp with real PostgreSQL (Testcontainers)
     runs-on: ubuntu-latest      # Docker is available on GitHub runners
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
         with: { dotnet-version: '11.0.x' }
       - run: dotnet build
       - run: pwsh bin/Debug/net11.0/playwright.ps1 install --with-deps chromium
       - run: dotnet test --no-build --filter "TestCategory=docker" --logger "trx;LogFileName=erp.trx" --results-directory TestResults
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         if: always()
         with: { name: results-erp, path: TestResults/*.trx }
 
@@ -68,7 +68,7 @@ jobs:
     name: k6 against MiniErp
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: docker compose -f docker/docker-compose.yml up -d --build api postgres
       - run: timeout 120 bash -c 'until curl -sf http://localhost:5080/health/ready; do sleep 2; done'
       - uses: grafana/setup-k6-action@v1
@@ -81,11 +81,11 @@ jobs:
     name: OWASP ZAP baseline (our app only)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: mkdir -p reports && chmod 777 reports
       - run: docker compose -f docker/docker-compose.yml up -d --build api postgres
       - run: timeout 120 bash -c 'until curl -sf http://localhost:5080/health/ready; do sleep 2; done'
       - run: docker compose -f docker/docker-compose.yml --profile security run --rm zap
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         if: always()
         with: { name: zap-report, path: reports/zap-report.html }

@@ -50,7 +50,9 @@ public class VisualTests : BaseTest
     public async Task InvoiceList_MatchesBaseline()
     {
         Directory.CreateDirectory(BaselineDir);
-        var baseline = Path.Combine(BaselineDir, "invoice-list.png");
+        // Fonts render differently per OS, so each OS keeps its own approved baseline.
+        var os = OperatingSystem.IsMacOS() ? "" : OperatingSystem.IsLinux() ? ".linux" : ".windows";
+        var baseline = Path.Combine(BaselineDir, $"invoice-list{os}.png");
         var actual = await Page.ScreenshotAsync();
 
         if (!File.Exists(baseline))

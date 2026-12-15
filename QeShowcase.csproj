@@ -20,6 +20,7 @@
     <PackageReference Include="Testcontainers.LocalStack" Version="4.17.0" />
     <PackageReference Include="coverlet.collector" Version="6.0.4" />
     <PackageReference Include="SkiaSharp" Version="4.159.0" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="4.159.0" />
   </ItemGroup>
 
   <!-- MiniErp is the system under test: its own project, referenced (not compiled into the tests). -->
